@@ -1,9 +1,9 @@
 {
   "permissions": {
     "deny": [
-      "Skill(data:data-visualization)",
-      "Skill(data:create-viz)",
-      "Skill(data:write-query)"
+      "Skill(skill:data:data-visualization)",
+      "Skill(skill:data:create-viz)",
+      "Skill(skill:data:write-query)"
     ]
   }
 }
