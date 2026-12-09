@@ -1,6 +1,7 @@
 """Build a vertical (1080x1920) Hindi narration video from an episode JSON.
 
 Usage: /opt/video-venv/bin/python videos/build.py videos/episodes/<slug>.json
+Voice: "voice": "kokoro:hm_psi" (free, Apache-2.0) or "edge:<name>"; or "recording": "recordings/<file>" for your own voice.
 Output: output/<slug>/<slug>.mp4, thumbnail.png, post.txt
 """
 import json
@@ -36,15 +37,85 @@ def duration(path):
     return float(out.stdout.strip())
 
 
-def tts(text, voice, rate, dest):
+KOKORO_DIR = Path("/opt/voices/kokoro")
+_kokoro = None
+
+
+def tts(text, voice, rate, stem):
+    """Synthesize one line. voice is "kokoro:<name>" (Apache-2.0, local) or "edge:<name>"."""
+    engine, _, name = voice.partition(":") if ":" in voice else ("edge", "", voice)
+    dest = stem.with_suffix(".wav" if engine == "kokoro" else ".mp3")
     if dest.exists() and dest.stat().st_size > 0:
-        return
-    cmd = [str(Path(sys.executable).parent / "edge-tts"), "--voice", voice, f"--rate={rate}",
+        return dest
+    if engine == "kokoro":
+        global _kokoro
+        import soundfile as sf
+        from kokoro_onnx import Kokoro
+        if _kokoro is None:
+            _kokoro = Kokoro(str(KOKORO_DIR / "kokoro-v1.0.onnx"), str(KOKORO_DIR / "voices-v1.0.bin"))
+        speed = 1 + int(rate.rstrip("%")) / 100
+        audio, sr = _kokoro.create(text, voice=name, speed=speed, lang="hi")
+        sf.write(dest, audio, sr)
+        return dest
+    cmd = [str(Path(sys.executable).parent / "edge-tts"), "--voice", name, f"--rate={rate}",
            "--text", text, "--write-media", str(dest)]
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
     if proxy:
         cmd[1:1] = ["--proxy", proxy]
     run(cmd)
+    return dest
+
+
+def split_recording(recording, lines, work):
+    """Cut one recorded read-through into one clip per script line.
+
+    Speech-to-text gives word timings; line boundaries are placed by word count,
+    in the gap between the last word of a line and the first word of the next.
+    """
+    from faster_whisper import WhisperModel
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(recording), "-f", "f32le", "-ac", "1",
+                          "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    model = WhisperModel("medium", device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(np.frombuffer(raw, np.float32), language="hi", word_timestamps=True)
+    words = [w for s in segs for w in s.words]
+
+    # Match the script to the transcript letter by letter, so each line's end maps to a heard word.
+    import difflib
+    import re
+
+    def norm(t):
+        t = t.replace("़", "").replace("ँ", "ं")  # nukta and chandrabindu vary in transcripts
+        return re.sub(r"[\W_]+", "", t)
+
+    heard, owner = "", []
+    for j, w in enumerate(words):
+        n = norm(w.word)
+        heard += n
+        owner += [j] * len(n)
+    script, ends = "", []
+    for l in lines:
+        script += norm(l["hi"])
+        ends.append(len(script))
+    pos = {}
+    for a, b, size in difflib.SequenceMatcher(None, script, heard, autojunk=False).get_matching_blocks():
+        for d in range(size):
+            pos[a + d] = b + d
+
+    cuts = [0.0]
+    for e in ends[:-1]:
+        i = e - 1
+        while i > 0 and i not in pos:  # last matched letter at or before the line's end
+            i -= 1
+        k = min(len(words) - 1, owner[pos.get(i, 0)] + 1)  # first word of the next line
+        cuts.append((words[k - 1].end + words[k].start) / 2)
+    cuts.append(duration(recording))
+    clips = []
+    for i in range(len(lines)):
+        clip = work / f"{i:02}-rec.wav"
+        run(["ffmpeg", "-y", "-i", str(recording), "-ss", f"{cuts[i]:.3f}", "-to", f"{cuts[i + 1]:.3f}",
+             "-af", "highpass=f=80,afftdn=nf=-25", "-ar", "44100", "-ac", "1", str(clip)])
+        clips.append(clip)
+    return clips
 
 
 def background():
@@ -166,12 +237,20 @@ def main(ep_path):
     work.mkdir(parents=True, exist_ok=True)
     bg = background()
 
+    # "recording": a file under recordings/ read by a person; otherwise AI voice per line.
+    recorded = None
+    if ep.get("recording"):
+        recorded = split_recording(ROOT / ep["recording"], ep["lines"], work)
+
     segs = []
     for i, line in enumerate(ep["lines"]):
-        audio, png, seg = work / f"{i:02}.mp3", work / f"{i:02}.png", work / f"{i:02}.mp4"
-        tts(line["hi"], ep["voice"], ep["rate"], audio)
+        png, seg = work / f"{i:02}.png", work / f"{i:02}.mp4"
+        if recorded:
+            audio, pause = recorded[i], 0.0  # a person's own pauses are kept
+        else:
+            audio, pause = tts(line["hi"], ep["voice"], ep["rate"], work / f"{i:02}"), PAUSE
         frame(bg, ep, line, png)
-        dur = duration(audio) + PAUSE
+        dur = duration(audio) + pause
         run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(png), "-i", str(audio),
              "-filter_complex",
              f"[0:v]fade=in:0:8,fade=out:st={dur - 0.25:.2f}:d=0.25,format=yuv420p[v];"

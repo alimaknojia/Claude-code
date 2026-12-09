@@ -2,8 +2,8 @@
   "slug": "001-baantne-se-badhta-hai",
   "title_hi": "बाँटने से बढ़ता है",
   "title_roman": "Baantne se badhta hai",
-  "voice": "hi-IN-MadhurNeural",
-  "rate": "-12%",
+  "voice": "kokoro:hm_psi",
+  "rate": "-10%",
   "lines": [
     {"hi": "नमस्ते, सलाम, सत श्री अकाल दोस्तों।", "roman": "Namaste, Salaam, Sat Sri Akal doston."},
     {"hi": "आज एक छोटी सी कहानी सुनिए।", "roman": "Aaj ek chhoti si kahani suniye."},
