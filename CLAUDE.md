@@ -128,6 +128,15 @@ Forbidden closers: "Let me know if you need anything else," "Hope this helps," "
 
 Start with the answer. End when the answer is done.
 
+### 11. Write in ASD-STE100 Simplified Technical English, about 80%
+
+Follow ASD-STE100 (the controlled language for aerospace maintenance manuals) for about 80% of its rules. Keep the core rules: one topic per sentence, short sentences (20 words or fewer for procedures, 25 for descriptions), active voice, imperative verbs for instructions, one meaning per word, no phrasal verbs when a single verb works. Relax the strict approved-word dictionary so the tone stays natural, not robotic.
+
+*Why:* Short, literal sentences cut the decode effort per line, so the small working memory (fact 1) holds the meaning, not the grammar.
+
+Bad: "It might be worth considering going ahead and setting up the config before you kick things off."
+Good: "Set up the config. Then start the server."
+
 ## When to break the rules
 
 Override the defaults when:
