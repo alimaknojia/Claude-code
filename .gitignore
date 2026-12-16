@@ -1,3 +1,4 @@
 output/
 recordings/*
 !recordings/README.md
+__pycache__/
