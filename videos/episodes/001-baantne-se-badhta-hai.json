@@ -1,0 +1,28 @@
+{
+  "slug": "001-baantne-se-badhta-hai",
+  "title_hi": "बाँटने से बढ़ता है",
+  "title_roman": "Baantne se badhta hai",
+  "voice": "kokoro:hm_psi",
+  "rate": "-10%",
+  "lines": [
+    {"hi": "नमस्ते, सलाम, सत श्री अकाल दोस्तों।", "roman": "Namaste, Salaam, Sat Sri Akal doston."},
+    {"hi": "आज एक छोटी सी कहानी सुनिए।", "roman": "Aaj ek chhoti si kahani suniye."},
+    {"hi": "एक गाँव में रहीम चाचा और रामू काका पड़ोसी थे।", "roman": "Ek gaon mein Rahim Chacha aur Ramu Kaka padosi the."},
+    {"hi": "दोनों के पास ज़्यादा कुछ नहीं था। बस दो वक़्त की रोटी।", "roman": "Dono ke paas zyada kuchh nahin tha. Bas do waqt ki roti."},
+    {"hi": "एक शाम, एक भूखा मुसाफ़िर दरवाज़े पर आया।", "roman": "Ek shaam, ek bhookha musafir darwaze par aaya."},
+    {"hi": "रहीम चाचा ने अपनी आधी रोटी दे दी। रामू काका ने अपनी आधी दाल।", "roman": "Rahim Chacha ne apni aadhi roti de di. Ramu Kaka ne apni aadhi daal."},
+    {"hi": "उस रात पेट थोड़ा कम भरा, पर दिल पूरा भर गया।", "roman": "Us raat pet thoda kam bhara, par dil poora bhar gaya."},
+    {"hi": "गुरु नानक जी ने सिखाया: वंड छको, यानी मिल-बाँट कर खाओ।", "roman": "Guru Nanak Ji ne sikhaya: Vand Chhako, yaani mil-baant kar khao."},
+    {"hi": "पैग़ंबर मुहम्मद साहब ने फ़रमाया: जो अपने लिए चाहो, वही अपने भाई के लिए चाहो।", "roman": "Paighambar Muhammad Sahab ne farmaya: jo apne liye chaho, wahi apne bhai ke liye chaho."},
+    {"hi": "गीता सिखाती है: अपना कर्म करो, फल की चिंता मत करो।", "roman": "Gita sikhati hai: apna karm karo, phal ki chinta mat karo."},
+    {"hi": "रास्ते अलग हैं, पर सबक़ एक है।", "roman": "Raaste alag hain, par sabaq ek hai."},
+    {"hi": "जो बाँटता है, उसका कभी कम नहीं होता।", "roman": "Jo baant-ta hai, uska kabhi kam nahin hota."},
+    {"hi": "आज किसी एक इंसान की मदद ज़रूर कीजिए।", "roman": "Aaj kisi ek insaan ki madad zaroor kijiye."},
+    {"hi": "बात दिल को छू गई हो, तो अपने अपनों को भेजिए।", "roman": "Baat dil ko chhoo gayi ho, to apne apnon ko bhejiye."}
+  ],
+  "post": {
+    "title": "बाँटने से बढ़ता है | Rahim Chacha aur Ramu Kaka ki kahani",
+    "description": "दो पड़ोसी, एक भूखा मुसाफ़िर, और एक सबक़ जो हर धर्म सिखाता है।\nTwo neighbours, one hungry traveller, and a lesson every faith teaches.\n\nगुरु नानक जी: वंड छको | पैग़ंबर मुहम्मद साहब: जो अपने लिए चाहो, वही भाई के लिए | गीता: कर्म करो\n\nAaj kisi ek insaan ki madad zaroor kijiye.",
+    "hashtags": ["#achhiBaat", "#kahani", "#hindistory", "#sabkaMalik", "#desi", "#seva", "#insaniyat", "#shorts"]
+  }
+}
