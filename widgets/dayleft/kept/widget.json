@@ -1,0 +1,27 @@
+{
+ "harness": "1.1",
+ "name": "Day Left",
+ "prompt": "Day left bar: how much of my waking day is left, as a bar from when I wake up to bedtime",
+ "look": {
+  "level": 3,
+  "style": "Plain bar",
+  "idea": "How many waking hours are left today",
+  "hero": "Time left today, over 1 bar from wake to bed",
+  "verdict": "Left today / Day is over",
+  "archetype": "level",
+  "palette": "white card, ink, 1 blue accent",
+  "type": "default, time 34 bold"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 5
+  }
+ ],
+ "input": true
+}

@@ -1,0 +1,26 @@
+{"skill": "97be1c24.7501ecfa", 
+ "harness": "1.1",
+ "name": "Wins Today",
+ "prompt": "Wins today: tap +1 every time I get a win, see the count toward a daily goal and my last 7 days",
+ "look": {
+  "level": 3,
+  "style": "Plain count",
+  "idea": "How many wins I've had today",
+  "hero": "The count of wins, a trophy, +1 button",
+  "archetype": "number",
+  "palette": "white card, ink, 1 green accent",
+  "type": "default, count 48 bold"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ],
+ "input": true
+}
